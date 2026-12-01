@@ -20,7 +20,7 @@
 			<img src="" class="w-100" style="max-width: 220px; display: none;">
 		</div>
 		<div class="mb-5">
-			<label class="form-label fw-bold">视频链接</label>
+			<label class="form-label fw-bold">视频链接或 BV 号</label>
 			<input type="text" class="form-control" id="videoUrl" placeholder="若有分p，请带上?p=参数">
 		</div>
 		<div class="d-grid gap-3">
@@ -31,7 +31,7 @@
 	<main class="flex-grow-1 p-7 overflow-auto">
 		<div id="mainHelp" class="d-flex flex-column justify-content-center align-items-center h-100 text-center">
 			<h2 class="fs-xl fw-bold mb-5">开始使用</h2>
-			<p class="fs-md fg-secondary mb-5">请填写视频链接（即视频播放界面的 URL），<br>然后点击左侧「获取下载链接」进行下一步。</p>
+			<p class="fs-md fg-secondary mb-5">请填写视频链接或 BV 号，<br>然后点击左侧「获取下载链接」进行下一步。</p>
 		</div>
 		<ul class="nav nav-pills nav-fill theme-primary d-flex d-none mb-7" id="nav" role="tablist">
 			<li class="nav-item" role="presentation">
@@ -237,7 +237,7 @@ ipcRenderer.on("default-path", (e, command) => {
 });
 
 function help() {
-	showMessage("请填写视频链接（即视频播放界面的 URL），然后点击「获取下载链接」进行下一步。");
+	showMessage("请填写视频链接或 BV 号，然后点击「获取下载链接」进行下一步。");
 }
 
 function openDialog() {

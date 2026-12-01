@@ -41,6 +41,8 @@ npm start
 ```
 如果一切正常，会打开一个名为「Mimi Downloader」的新窗口。输入视频链接（例如 https://www.bilibili.com/video/BV1z4411p7Lq ），按照提示即可下载视频。
 
+也可以直接粘贴 BV 号（例如 `BV1z4411p7Lq`），支持 `bv` 小写前缀及首尾空白。图形界面和 TUI 会在请求前清理播放页地址，仅保留用于选择分 P 的 `p` 参数，移除分享追踪参数及 `#` 片段；例如 `BV1z4411p7Lq?p=2&share_source=copy_web` 会按 `https://www.bilibili.com/video/BV1z4411p7Lq?p=2` 解析。
+
 也支持电影、番剧的 `https://www.bilibili.com/bangumi/play/ss…` 和 `ep…` 链接。`ss` 默认解析第一集正片；若需指定集数或配音版本，请使用对应的 `ep` 链接。可获取的内容取决于当前账号的观看权限；若接口只返回试看内容，界面会明确提示。
 
 也可以启动命令行 TUI 版本，启动前会自动编译：

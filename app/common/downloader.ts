@@ -365,16 +365,25 @@ class Downloader {
 		this.resetVideoInfo();
 		let parsedUrl;
 		try {
+			url = url.trim();
+			if (/^BV[0-9A-Za-z]{10}(?:[?#]|$)/i.test(url)) {
+				url = `${BILIBILI_URL}/video/BV${url.slice(2)}`;
+			}
 			parsedUrl = new URL(url);
 		} catch {
-			this.lastError = "无效的视频链接，请输入完整的 Bilibili 播放页 URL";
+			this.lastError = "无效的视频链接或 BV 号，请输入完整的 Bilibili 播放页 URL 或 BV 号";
 			return false;
 		}
 		const { hostname, protocol, pathname } = parsedUrl;
 		if (!["http:", "https:"].includes(protocol) || !(hostname === "bilibili.com" || hostname.endsWith(".bilibili.com"))) {
-			this.lastError = "请输入 Bilibili 的视频播放页链接";
+			this.lastError = "请输入 Bilibili 的视频播放页链接或 BV 号";
 			return false;
 		}
+		// 播放页只保留用于选择分 P 的参数，避免在请求和 Referer 中携带分享追踪信息。
+		const part = parsedUrl.searchParams.get("p");
+		parsedUrl.search = "";
+		parsedUrl.hash = "";
+		if (part !== null) parsedUrl.searchParams.set("p", part);
 		try {
 			const bangumi = pathname.match(/^\/bangumi\/play\/(ss|ep)([1-9]\d*)\/?$/);
 			if (bangumi) return await this.getBangumiPlayUrl(parsedUrl.href, bangumi[1], bangumi[2]);
