@@ -285,9 +285,9 @@ async function main() {
 				renderHeader();
 				console.log(`登录状态: ${LoginHelper.getLoginInfoCookies() ? "已保存登录信息" : "未登录"}`);
 				console.log("");
-				console.log("输入视频 URL 开始下载。命令：l 登录，q 退出。");
+				console.log("输入视频 URL 或 BV 号开始下载。命令：l 登录，q 退出。");
 				console.log("");
-				nextUrl = await ask(rl, "视频 URL / 命令");
+				nextUrl = await ask(rl, "视频 URL / BV 号 / 命令");
 			}
 
 			if (!nextUrl) continue;
